@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SameVibe - Plataforma de Micro-blogging
 
-## Getting Started
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
+![React](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react)
+![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?style=for-the-badge&logo=prisma)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript)
 
-First, run the development server:
+SameVibe es una aplicación web moderna diseñada para compartir historias, anécdotas y conectar con otros usuarios a través de experiencias compartidas. Construida con las últimas tecnologías del ecosistema JavaScript, ofrece una experiencia de usuario fluida, minimalista y visualmente atractiva.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Características Principales
+
+- **🛡️ Autenticación de Usuarios**: Sistema completo de registro e inicio de sesión con encriptación de contraseñas mediante `bcryptjs`.
+- **✍️ Gestión de Historias**: Los usuarios pueden crear, leer y explorar historias publicadas por la comunidad.
+- **🔐 Gestión de Sesiones**: Control de sesiones mediante cookies seguras e invalidación automática de sesiones antiguas al iniciar una nueva en un dispositivo diferente.
+- **✨ Interfaz Moderna**:
+  - Landing page dinámica con efectos de desenfoque progresivo y patrones de puntos.
+  - Componente `Marquee` para mostrar historias destacadas.
+  - Diseño responsivo y adaptable a modo oscuro/claro (Glassmorphism).
+- **🛤️ Rutas Protegidas**: Middleware personalizado para gestionar el acceso a áreas privadas de la aplicación.
+- **👤 Perfil de Usuario**: Acceso rápido a la información del usuario desde una barra lateral persistente.
+
+## 🛠️ Stack Tecnológico
+
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+- **Biblioteca UI**: [React 19](https://react.dev/)
+- **Estilos**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **ORM**: [Prisma](https://www.prisma.io/)
+- **Base de Datos**: PostgreSQL
+- **Iconos**: [Lucide React](https://lucide.dev/)
+- **Componentes UI**: [Radix UI](https://www.radix-ui.com/) y componentes personalizados.
+- **Seguridad**: `bcryptjs` para hashing y `crypto` para tokens de sesión.
+
+## 📁 Estructura del Proyecto
+
+```text
+├── app/                  # Rutas y páginas de Next.js (App Router)
+│   ├── api/              # Endpoints de la API (Auth, Posts, etc.)
+│   ├── (auth)/           # Rutas de login y registro
+│   ├── posts/            # Gestión de posts e historias
+│   └── layout.tsx        # Layout principal de la aplicación
+├── components/           # Componentes de React reutilizables
+│   ├── ui/               # Componentes base (Shadcn/UI)
+│   ├── magicui/          # Componentes de efectos visuales (Marquee, DotPattern)
+│   └── ...               # Otros componentes (Navigation, ProfileAside)
+├── lib/                  # Utilidades y configuración de clientes (Prisma)
+├── prisma/               # Esquema de la base de datos y migraciones
+├── public/               # Activos estáticos
+├── src/generated/client  # Cliente de Prisma generado (directorio personalizado)
+└── middleware.ts         # Lógica de protección de rutas
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ Configuración e Instalación
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Pre-requisitos
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js (versión 18 o superior)
+- Una instancia de PostgreSQL
 
-## Learn More
+### Pasos
 
-To learn more about Next.js, take a look at the following resources:
+1. **Clonar el repositorio**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   git clone <url-del-repositorio>
+   cd nextjs-prisma
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Instalar dependencias**
 
-## Deploy on Vercel
+   ```bash
+   npm install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Variables de Entorno**
+   Crea un archivo `.env` en la raíz del proyecto y añade las siguientes variables:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```env
+   DATABASE_URL="postgresql://USUARIO:PASSWORD@HOST:PUERTO/DATABASE?schema=public"
+   ```
+
+4. **Configurar la Base de Datos**
+   Genera el cliente de Prisma y aplica las migraciones:
+
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   ```
+
+5. **Iniciar el servidor de desarrollo**
+   ```bash
+   npm run dev
+   ```
+   La aplicación estará disponible en [http://localhost:3000](http://localhost:3000).
+
+## 📜 Scripts Disponibles
+
+- `npm run dev`: Inicia el servidor de desarrollo.
+- `npm run build`: Crea la versión de producción de la aplicación.
+- `npm run start`: Inicia la aplicación compilada.
+- `npm run lint`: Ejecuta el linter para encontrar y corregir problemas de código.
+
+## 🤝 Contribuciones
+
+Las contribuciones son bienvenidas. Si tienes alguna idea o mejora, no dudes en abrir un Issue o enviar un Pull Request.
+
+---
+
+Creado con ❤️ por [Tu Nombre/Equipo] - 2025
