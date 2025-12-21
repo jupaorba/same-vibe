@@ -8,6 +8,8 @@
 
 SameVibe es una aplicación web moderna diseñada para compartir historias, anécdotas y conectar con otros usuarios a través de experiencias compartidas. Construida con las últimas tecnologías del ecosistema JavaScript, ofrece una experiencia de usuario fluida, minimalista y visualmente atractiva.
 
+![Home Screenshot](screenshots/home.png)
+
 ## 🚀 Características Principales
 
 - **🛡️ Autenticación de Usuarios**: Sistema completo de registro e inicio de sesión con encriptación de contraseñas mediante `bcryptjs`.
