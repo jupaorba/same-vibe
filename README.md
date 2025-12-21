@@ -64,7 +64,7 @@ SameVibe es una aplicación web moderna diseñada para compartir historias, ané
 1. **Clonar el repositorio**
 
    ```bash
-   git clone <url-del-repositorio>
+   git clone https://github.com/jupaorba/same-vibe
    cd nextjs-prisma
    ```
 
@@ -108,4 +108,4 @@ Las contribuciones son bienvenidas. Si tienes alguna idea o mejora, no dudes en 
 
 ---
 
-Creado con ❤️ por [Tu Nombre/Equipo] - 2025
+Creado con ❤️ por jupaorba - 2025
